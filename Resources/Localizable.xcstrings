@@ -23379,6 +23379,28 @@
         }
       }
     },
+    "lc.settings.importPairingFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Pairing File"
+          }
+        }
+      }
+    },
+    "lc.settings.removePairingFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Pairing File"
+          }
+        }
+      }
+    },
     "lc.settings.jitLess" : {
       "extractionState" : "manual",
       "localizations" : {
