@@ -74,7 +74,7 @@ struct LCSettingsView: View {
     
     @State private var isViewAppeared = false
     @State private var pairingFileFound = false
-    @State private var isChoosingPairingFile = false
+    // @State private var isChoosingPairingFile = false
     
     let storeName = LCUtils.getStoreName()
     
@@ -188,7 +188,7 @@ struct LCSettingsView: View {
                                 .multilineTextAlignment(.trailing)
                         }
                     }
-                    if JITEnabler == .StikJITHeadless, sharedModel.multiLCStatus == 0 {
+                    /* if JITEnabler == .StikJITHeadless, sharedModel.multiLCStatus == 0 {
                         HStack {
                             if !pairingFileFound {
                                 Button {
@@ -210,6 +210,19 @@ struct LCSettingsView: View {
                             pairingFileFound = true
                         } onDismiss: {
                             isChoosingPairingFile = false
+                        }
+                    } */
+                    if JITEnabler == .StikJITHeadless, sharedModel.multiLCStatus == 0 {
+                        HStack {
+                            Text("SideStore Remote Pairing")
+                            Spacer()
+                            Text(pairingFileFound ? "Available" : "Not configured")
+                                .foregroundStyle(.secondary)
+                        }
+                        .onAppear {
+                            pairingFileFound = FileManager.default.fileExists(
+                                atPath: LCPath.pairingFilePath.path
+                            )
                         }
                     }
                 } header: {

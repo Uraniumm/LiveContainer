@@ -41,7 +41,8 @@ int StikJITHeadlessMain(void) {
         return StikJITExitWithError(e.localizedDescription);
     }
     
-    NSURL *pairingFile = [sandboxURL URLByAppendingPathComponent:@"ALTPairingFile.mobiledevicepairing"];
+    NSURL *pairingFile = [sandboxURL URLByAppendingPathComponent:@"PairingFile_RemoteRP.plist"];
+    // NSURL *pairingFile = [sandboxURL URLByAppendingPathComponent:@"ALTPairingFile.mobiledevicepairing"];
     NSURL *ddiPath = [sandboxURL URLByAppendingPathComponent:@"DMG"];
     if (![NSFileManager.defaultManager fileExistsAtPath:pairingFile.path]) {
         return StikJITExitWithError(@"Pairing file is not set.");
