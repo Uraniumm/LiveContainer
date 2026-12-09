@@ -20,7 +20,8 @@ struct LCPath {
     public static let dataPath = docPath.appendingPathComponent("Data/Application")
     public static let appGroupPath = docPath.appendingPathComponent("Data/AppGroup")
     public static let tweakPath = docPath.appendingPathComponent("Tweaks")
-    public static let pairingFilePath = docPath.appendingPathComponent("SideStore/Documents/ALTPairingFile.mobiledevicepairing")
+    public static let pairingFilePath = docPath.appendingPathComponent("SideStore/Documents/PairingFile_RemoteRP.plist")
+    //public static let pairingFilePath = docPath.appendingPathComponent("SideStore/Documents/ALTPairingFile.mobiledevicepairing")
     
     public static let lcGroupDocPath = {
         let fm = FileManager()
