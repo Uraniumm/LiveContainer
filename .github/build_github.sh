@@ -1,6 +1,16 @@
 # copy lc
-wget https://github.com/LiveContainer/dylibify/releases/download/1.0/dylibify
-chmod +x dylibify
+
+# Temp workaround/bandaid for the ongoing github arm runner issues
+# wget https://github.com/LiveContainer/dylibify/releases/download/1.0/dylibify
+# chmod +x dylibify
+git clone --depth 1 https://github.com/LiveContainer/dylibify.git \
+  "$RUNNER_TEMP/dylibify-source"
+
+clang -arch x86_64 \
+  "$RUNNER_TEMP/dylibify-source/main.m" \
+  -framework Foundation \
+  -fobjc-arc \
+  -o dylibify
 brew install ldid
 
 # move lc to working folder
